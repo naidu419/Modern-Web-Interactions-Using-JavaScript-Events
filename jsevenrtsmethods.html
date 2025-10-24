@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two JS Event Examples</title>
+  <style>
+    body {
+      background-color: rgb(188, 184, 179);
+      font-family:Verdana, Geneva, Tahoma, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    .box {
+      display: inline-block;
+      padding: 30px;
+      background-color: rgb(20, 193, 60);
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+    .box:hover {
+      background-color: rgb(209, 137, 12);
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    section {
+      margin: 40px 0;
+      padding: 20px;
+      border: 2px solid rgb(97, 95, 95);
+      border-radius: 10px;
+      background: rgb(150, 183, 211);
+      display: inline-block;
+      width: 70%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Two JavaScript Event Examples</h1>
+
+
+  <section>
+    <h2>Click it Form & Add Items</h2>
+    <div id="clickBox1" class="box">Click Me!</div>
+    <p id="clickStatus1">Not clicked yet</p>
+
+    <form id="myForm1">
+      <input type="text" id="nameInput1" placeholder="Enter your name"><br>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formStatus1"></p>
+
+    <button id="addBtn1">Add Item</button>
+    <div id="items1"></div>
+  </section>
+
+  <section>
+    <h2>Click it Form & Add Items extra</h2>
+    <div id="clickBox2" class="box">Click Me Too!</div>
+    <p id="clickStatus2">Not clicked yet</p>
+
+    <form id="myForm2">
+      <input type="text" id="nameInput2" placeholder="Enter your city"><br>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formStatus2"></p>
+
+    <button id="addBtn2">Add Note</button>
+    <div id="items2"></div>
+  </section>
+  <script>
+    const clickBox1 = document.getElementById("clickBox1");
+    const clickStatus1 = document.getElementById("clickStatus1");
+    clickBox1.addEventListener("click", () => {
+      clickStatus1.textContent = "Status: Box 1 was clicked!";
+    });
+    const form1 = document.getElementById("myForm1");
+    const nameInput1 = document.getElementById("nameInput1");
+    const formStatus1 = document.getElementById("formStatus1");
+    form1.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus1.textContent = `Hello, ${nameInput1.value}!`;
+      formStatus1.style.color = "green";
+    });
+    const addBtn1 = document.getElementById("addBtn1");
+    const items1 = document.getElementById("items1");
+    addBtn1.addEventListener("click", () => {
+      const newItem = document.createElement("p");
+      newItem.textContent = "I am a new item (double-click to remove)";
+      newItem.style.background = "azure";
+      newItem.style.padding = "5px";
+      newItem.style.borderRadius = "4px";
+      newItem.style.cursor = "pointer";
+      newItem.addEventListener("dblclick", () => newItem.remove());
+      items1.appendChild(newItem);
+    });
+    const clickBox2 = document.getElementById("clickBox2");
+    const clickStatus2 = document.getElementById("clickStatus2");
+    clickBox2.addEventListener("click", () => {
+      clickStatus2.textContent = "Status: Box 2 was clicked!";
+    });
+    const form2 = document.getElementById("myForm2");
+    const nameInput2 = document.getElementById("nameInput2");
+    const formStatus2 = document.getElementById("formStatus2");
+    form2.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus2.textContent = `Welcome to ${nameInput2.value}!`;
+      formStatus2.style.color = "blue";
+    });
+    const addBtn2 = document.getElementById("addBtn2");
+    const items2 = document.getElementById("items2");
+    addBtn2.addEventListener("click", () => {
+      const newItem = document.createElement("p");
+      newItem.textContent = "This is a note (double-click to remove)";
+      newItem.style.background = "lightyellow";
+      newItem.style.padding = "5px";
+      newItem.style.borderRadius = "4px";
+      newItem.style.cursor = "pointer";
+      newItem.addEventListener("dblclick", () => newItem.remove());
+      items2.appendChild(newItem);
+    });
+  </script>
+</body>
+</html>
